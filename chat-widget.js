@@ -55,7 +55,7 @@ root.innerHTML =
 '<input id="acw-input" autocomplete="off" placeholder="Type a question... e.g. pricing">' +
 '<button id="acw-send" type="submit">Send</button></form>' +
 '<p id="acw-note">Enquiries are reviewed personally. Nothing is auto-confirmed.</p></section>' +
-'<button id="acw-open" type="button" aria-expanded="false">Chat with Alongside</button>';
+'<button id="acw-open" type="button" aria-expanded="false">Chat</button>';
 document.body.appendChild(root);
 var panel = document.getElementById('acw-panel');
 var openBtn = document.getElementById('acw-open');
@@ -212,7 +212,7 @@ mainChips();
 openBtn.addEventListener('click', function () {
 var open = panel.classList.toggle('open');
 openBtn.setAttribute('aria-expanded', String(open));
-openBtn.textContent = open ? 'Close chat' : 'Chat with Alongside';
+openBtn.textContent = open ? 'Close chat' : 'Chat';
 if (open && !started) {
 started = true;
 addMsg("Hello, I am the Alongside chat agent. I can answer pricing and service questions, explain our 24/7 notice rules, and start a booking enquiry. Nothing is auto-confirmed - Alongside reviews every request personally and contacts you to confirm. " + PROMISE, 'bot');
