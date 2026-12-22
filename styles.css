@@ -29,7 +29,7 @@
 /* Audit fixes: container alignment and home section order */
 .container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 #main>*{order:20!important}
-#main>#home{order:0!important}#main>.trust-band{order:1!important}#main>#support{order:2!important}#main>#memberships{order:3!important}#main>#pricing{order:4!important}#main>#why{order:5!important}#main>#process{order:6!important}#main>#areas{order:7!important}#main>#service-areas{order:8!important}#main>#about-section{order:9!important}#main>#founders{order:10!important}#main>#consultation{order:11!important}#main>#trust-safety{order:12!important}#main>#partners{order:13!important}#main>#thanks{order:14!important}#main>#contact{order:15!important}
+#main>#home{order:0!important}#main>.trust-band{order:1!important}#main>#support{order:2!important}#main>#memberships{order:3!important}#main>#pricing{order:4!important}#main>#why{order:5!important}#main>#process{order:6!important}#main>#areas{order:7!important}#main>#service-areas{order:9!important}#main>#about-section{order:10!important}#main>#founders{order:11!important}#main>#consultation{order:8!important}#main>#trust-safety{order:12!important}#main>#partners{order:13!important}#main>#thanks{order:14!important}#main>#contact{order:15!important}
 /* Homepage order: Areas, then Simple to arrange, then Local companion support. */
-#main>#areas{order:6!important}#main>#process{order:7!important}#main>#service-areas{order:8!important}
+#main>#areas{order:6!important}#main>#process{order:7!important}#main>#service-areas{order:9!important}
 #main>.process-section{order:7!important}
