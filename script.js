@@ -76,3 +76,7 @@ document.title=fixDashes(document.title);
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
 textNodes.forEach(n=>{if(/—|--/.test(n.nodeValue))n.nodeValue=fixDashes(n.nodeValue)});
 document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label','title'].forEach(attr=>{const v=el.getAttribute(attr);if(v&&/—|--/.test(v))el.setAttribute(attr,fixDashes(v))})});
+// Final wording and booking polish
+const fixStyle=document.createElement('style');fixStyle.textContent='.choice .go{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}.booking-form label{text-align:left}.pricing-hst{font-size:.85rem;color:#5a655e;margin-top:6px}';document.head.appendChild(fixStyle);
+if(pricing&&!pricing.querySelector('.pricing-hst')){const p=document.createElement('p');p.className='pricing-hst';p.textContent='All prices plus HST.';pricing.querySelector('.shell').appendChild(p)}
+document.querySelectorAll('a,button').forEach(el=>{if(/Email consultation/.test(el.textContent))el.textContent='Email consultation'});
