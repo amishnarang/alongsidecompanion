@@ -36,10 +36,10 @@ a{color:#8f3f2b}.shell{max-width:1180px;margin:0 auto;padding:0 24px}
 <input type="hidden" name="access_key" value="09566525-f05a-4972-befe-824cb316bdd7"><input type="hidden" name="subject" value="Alongside booking request">
 <div class="progress" aria-hidden="true"><i id="form-progress"></i></div><p class="hint" id="progress-label">Start by choosing how you would like to begin.</p>
 <h2>1. How would you like to begin?</h2><div class="choice-grid">
-<a class="choice" href="https://calendly.com/alongsidecompanion-info/alongside-support"><span><b>Book a visit</b><small>Pick a time that works for you on Calendly.</small><span class="go">Open Calendly →</span></span></a>
-<a class="choice" href="https://calendly.com/alongsidecompanion-info/alongside-support"><span><b>Free consultation</b><small>Meet virtually first, with no obligation.</small><span class="go">Open Calendly →</span></span></a>
-<label class="choice"><input type="radio" name="request_type" value="Request a call" checked><span><b>Request a call</b><small>We will phone you to talk it through.</small><span class="go">Use the form below</span></span></label>
-<label class="choice"><input type="radio" name="request_type" value="Send a message"><span><b>Send a message</b><small>Ask a question by email.</small><span class="go">Use the form below</span></span></label></div>
+<a class="choice" href="https://calendly.com/alongsidecompanion-info/alongside-support"><span><b>Free consultation</b><small>New clients - meet virtually first, with no obligation.</small></span></a>
+<a class="choice" href="https://calendly.com/alongsidecompanion-info/alongside-support"><span><b>Book a visit</b><small>Returning clients - pick a time that works for you.</small></span></a>
+<label class="choice" onclick="setTimeout(function(){document.querySelectorAll('.booking-form h2')[1].scrollIntoView({behavior:'smooth',block:'start'});},50)"><input type="radio" name="request_type" value="Request a call" checked><span><b>Request a call</b><small>We will phone you to talk it through.</small></span></label>
+<label class="choice" onclick="setTimeout(function(){document.querySelectorAll('.booking-form h2')[1].scrollIntoView({behavior:'smooth',block:'start'});},50)"><input type="radio" name="request_type" value="Send a message"><span><b>Send a message</b><small>Ask a question by email.</small></span></label></div>
 <h2>2. What support are you considering?</h2><div class="choice-grid">
 <label class="choice"><input type="radio" name="service" value="Free virtual consultation"><span><b>Free consultation</b><small>Virtual meet-and-greet</small></span></label>
 <label class="choice"><input type="radio" name="service" value="Quick Trial" data-plan="trial"><span><b>Quick Trial</b><small>2 hours · $39</small></span></label>
