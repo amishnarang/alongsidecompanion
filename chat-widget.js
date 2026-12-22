@@ -89,7 +89,7 @@ function mainChips() {
 setChips(['Pricing', 'Services', 'Book / enquire', '24/7 & notice', 'White-glove', 'Contact']);
 }
 var REPLIES = {
-pricing: "Here is our current pricing (plus HST where noted):\n- First-visit trial: $79 + HST for up to 2 hours\n- Companion & errands by car: $45/hour\n- Medical appointment support: $50/hour\n- Appointment package: $139 + HST for up to 3 hours\n- Monthly memberships: $649, $799, or $949\nFinal pricing depends on time, distance, and support needs, and is confirmed personally before anything is booked. Want me to start a booking enquiry?",
+pricing: "Here is our current pricing (plus HST where noted):\n- Quick Trial (first-time): $39 + HST for up to 2 hours, includes a 10 km drive; after 10 km, $0.75/km\n- Companion & errands by car: $45/hour\n- Medical appointment support: $50/hour\n- Appointment package: $139 + HST for up to 3 hours\n- Monthly memberships: $649, $799, or $949\nFinal pricing depends on time, distance, and support needs, and is confirmed personally before anything is booked. Want me to start a booking enquiry?",
 services: "We can help with:\n- Companionship and social visits\n- Errands, groceries, and shopping\n- Medical and other appointments\n- Pickups, drop-offs, and accompanied outings by car\n- Everyday support at home and in the community\nTell me what you need, or tap Book / enquire and I will gather the details.",
 contact: "You can reach Alongside at " + PHONE + " or " + EMAIL + ". We serve Toronto & the GTA. You can also book a time on Calendly using the button above, or send an enquiry here. " + PROMISE,
 hours: "Requests are welcome 24/7.\n- Daytime (starting 9:00 a.m.-9:00 p.m. Eastern): please give at least 4 hours notice.\n- Night (starting 9:00 p.m.-9:00 a.m. Eastern): please give at least 24 hours advance notice. Night requests with less than 24 hours notice may be rescheduled or declined.\n" + PROMISE + "\nEvery request is reviewed manually - nothing is auto-confirmed.",
@@ -115,7 +115,7 @@ var STEPS = [
 { key: 'name', prompt: "Lovely - let us start your booking enquiry. What is your name?" },
 { key: 'phone', prompt: "Thanks. What is the best phone number for Alongside to contact you?" },
 { key: 'email', prompt: "And your email address?" },
-{ key: 'service', prompt: "What service do you need? Tap one or type your own.", chips: ['Companionship visit', 'Errands / shopping', 'Medical appointment', 'Pickup / outing by car', 'First-visit trial', 'Something else'] },
+{ key: 'service', prompt: "What service do you need? Tap one or type your own.", chips: ['Companionship visit', 'Errands / shopping', 'Medical appointment', 'Pickup / outing by car', 'Quick Trial (first-time)', 'Something else'] },
 { key: 'datetime', prompt: "What date and time would you prefer (Eastern)? For example: 2026-12-24 10:00 a.m. Daytime 9-9 needs 4 hours notice; night 9-9 needs 24 hours." },
 { key: 'pickup', prompt: "Do you need pickup by car? Tap one, or type pickup details.", chips: ['Yes - pickup needed', 'No pickup needed', 'Not sure yet'] },
 { key: 'details', prompt: "Anything else we should know - starting area, accessibility needs, or who the support is for? Type it here, or type none." }
