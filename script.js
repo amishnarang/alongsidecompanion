@@ -54,7 +54,7 @@ if (window.location.hash === "#thanks") {
     '<div class="section-heading"><p class="eyebrow">Pricing</p>' +
     '<h2>Pricing</h2></div>' +
     '<div class="service-grid">' +
-    '<article class="service-card"><p class="option-label">Quick Trial (first-time)</p><h3>2 hours \u2014 $39 + HST</h3><p>Includes a 10 km drive; after 10 km, $0.75/km.</p></article>' +
+    '<article class="service-card"><p class="option-label">Quick Trial (first-time)</p><h3>2 hours \u2014 $39 + HST</h3><p>First 10 km are included. Just 75¢ per km beyond that.</p></article>' +
     '<article class="service-card"><p class="option-label">Companion and errands with car</p><h3>$45/hour</h3></article>' +
     '<article class="service-card"><p class="option-label">Medical / hospital accompaniment</p><h3>$50/hour</h3></article>' +
     '<article class="service-card"><p class="option-label">Appointment package</p><h3>Up to 3 hours \u2014 $139 + HST</h3></article>' +
