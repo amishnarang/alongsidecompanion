@@ -1,5 +1,5 @@
 /* Alongside Companion PWA service worker - offline basics, free. */
-var CACHE = 'alongside-pwa-v1';
+var CACHE = 'alongside-pwa-v2';
 var APP_SHELL = [
   '/',
   '/index.html',
@@ -7,11 +7,9 @@ var APP_SHELL = [
   '/script.js',
   '/chat-widget.js',
   '/pwa.js',
-  '/manifest.webmanifest',
   '/images/alongside-logo-final.jpg',
   '/privacy.html',
   '/terms.html'
-];
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) { return cache.addAll(APP_SHELL); })
