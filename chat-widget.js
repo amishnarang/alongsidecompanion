@@ -48,7 +48,7 @@ root.innerHTML =
 '<a href="tel:+16478063180">Call ' + PHONE + '</a></div>' +
 '<div id="acw-log" aria-live="polite"></div>' +
 '<div id="acw-chips" aria-label="Quick questions"></div>' +
-'<form id="acw-form"><label class="acw-sr" for="acw-input" style="position:absolute;left:-9999px">Type your message</label>' +
+'<form id="acw-form"><label for="acw-input" style="position:absolute;left:-9999px">Type your message</label>' +
 '<input id="acw-input" autocomplete="off" placeholder="Type a question... e.g. pricing">' +
 '<button id="acw-send" type="submit">Send</button></form>' +
 '<p id="acw-note">Enquiries are reviewed personally. Nothing is auto-confirmed.</p></section>' +
@@ -97,11 +97,11 @@ hello: "Hello, and welcome to Alongside. Ask me about pricing, services, 24/7 no
 };
 function replyFor(q) {
 q = q.toLowerCase();
-if (/price|pricing|cost|rate|fee|charge|trial|membership|package|how much/.test(q)) return REPLIES.pricing;
+if (/price|pricing|cost|rate|fee|charge|trial|membership|package/.test(q)) return REPLIES.pricing;
 if (/white|glove|trusted|quality/.test(q)) return REPLIES.glove;
 if (/24|hour|night|notice|urgent|when|available|availability/.test(q)) return REPLIES.hours;
 if (/contact|phone|email|call|reach|number/.test(q)) return REPLIES.contact;
-if (/pickup|pick up|drive|car|transport|ride|drop/.test(q)) return REPLIES.pickup;
+if (/pickup|drive|car|transport|ride|drop/.test(q)) return REPLIES.pickup;
 if (/where|area|toronto|gta|location|serve/.test(q)) return REPLIES.area;
 if (/service|help|errand|medical|appointment|shopping|grocer|companion|visit|support/.test(q)) return REPLIES.services;
 if (/^(hi|hello|hey|good)/.test(q)) return REPLIES.hello;
@@ -190,8 +190,8 @@ addMsg(STEPS[flow].prompt, 'bot');
 setChips((STEPS[flow].chips || []).concat(['Cancel enquiry']));
 return;
 }
-if (/book|enquire|enquiry|schedule|request|start again/.test(low)) { startFlow(); return; }
 if (low === 'send enquiry') { sendEnquiry(); return; }
+if (low === 'start again' || /book|enquire|enquiry|schedule|request/.test(low)) { startFlow(); return; }
 addMsg(replyFor(text), 'bot');
 mainChips();
 }
