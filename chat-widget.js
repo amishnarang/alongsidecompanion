@@ -168,7 +168,7 @@ data.append('from_name', 'Alongside Companion Website');
 data.append('source', 'Website chat agent');
 data.append('name', enquiry.name);
 data.append('phone', enquiry.phone);
-data.append('email', enquiry.email);
+data.append('email', enquiry.email);data.append('replyto', enquiry.email);
 data.append('service', enquiry.service);
 data.append('preferred_date_time', enquiry.datetime);
 data.append('pickup_need', enquiry.pickup);
@@ -178,7 +178,7 @@ fetch(ENDPOINT, { method: 'POST', body: data })
 .then(function (r) { return r.json(); })
 .then(function (result) {
 if (!result.success) throw new Error(result.message || 'Send failed');
-addMsg("Thank you, " + enquiry.name + ". Your enquiry was sent to " + EMAIL + ". This is not auto-confirmed: Alongside will review it personally and contact you to confirm. " + responsePromise(enquiry.datetime) + " For anything urgent, call " + PHONE + ". You can also pick a time on Calendly with the button above.", 'bot');
+addMsg("Thank you for choosing Alongside. Your request has been submitted. Your enquiry was sent to " + EMAIL + ". This is not auto-confirmed: Alongside will review it personally and contact you to confirm. " + responsePromise(enquiry.datetime) + " For anything urgent, call " + PHONE + ". You can also pick a time on Calendly with the button above.", 'bot');
 mainChips();
 })
 .catch(function () {

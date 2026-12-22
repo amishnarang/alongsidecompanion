@@ -1,6 +1,6 @@
 /* Alongside Companion PWA service worker - network first, offline fallback. */
-var CACHE = 'alongside-pwa-v9';
-var APP_SHELL = ['/', '/index.html', '/about.html', '/booking.html', '/contact.html', '/organizations.html', '/styles.css?v=9', '/script.js?v=9', '/pwa.js?v=9', '/chat-widget.js?v=9', '/manifest.webmanifest'];
+var CACHE = 'alongside-pwa-v10';
+var APP_SHELL = ['/', '/index.html', '/about.html', '/booking.html', '/contact.html', '/organizations.html', '/styles.css?v=10', '/script.js?v=10', '/pwa.js?v=10', '/chat-widget.js?v=10', '/manifest.webmanifest'];
 self.addEventListener('install', function (event) { event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(APP_SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (event) { event.waitUntil(caches.keys().then(function (keys) { return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); })); }).then(function () { return self.clients.claim().then(function () { return self.clients.matchAll({ type: 'window' }); }).then(function (clients) { clients.forEach(function (client) { if ('navigate' in client) { client.navigate(client.url); } }); }); })); });
 self.addEventListener('fetch', function (event) { if (event.request.method !== 'GET') return; event.respondWith(fetch(event.request, { cache: 'no-store' }).then(function (response) { var copy = response.clone(); caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); }); return response; }).catch(function () { return caches.match(event.request); })); });

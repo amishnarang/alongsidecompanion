@@ -21,14 +21,14 @@ document.head.appendChild(meta);
 if (!document.querySelector('link[rel="apple-touch-icon"]')) {
 var icon = document.createElement('link');
 icon.rel = 'apple-touch-icon';
-icon.href = '/images/alongside-logo-final.jpg?v=9';
+icon.href = '/images/alongside-logo-final.jpg?v=10';
 document.head.appendChild(icon);
 }
 }
 ensureHead();
 if ('serviceWorker' in navigator) {
 window.addEventListener('load', function () {
-navigator.serviceWorker.register('/service-worker.js?v=9').catch(function () {});
+navigator.serviceWorker.register('/service-worker.js?v=10').catch(function () {});
 });
 }
 var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -90,11 +90,11 @@ if (location.hash === '#chat') setTimeout(openChat, 600);
 (function () {
 var s = document.createElement('style');
 if ('serviceWorker' in navigator) {
-navigator.serviceWorker.register('/service-worker.js?v=9').catch(function () {});
+navigator.serviceWorker.register('/service-worker.js?v=10').catch(function () {});
 }
 (function () {
 var apple = document.querySelector('link[rel="apple-touch-icon"]');
-if (apple) apple.href = '/images/apple-touch-icon.png?v=9';
+if (apple) apple.href = '/images/apple-touch-icon.png?v=10';
 })();
 })();
 /* Install dialogue removed until launch: suppress the browser install prompt. */
