@@ -1,0 +1,38 @@
+name: Homepage cleanup
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re, pathlib
+          for name in ['index.html', 'about.html']:
+              p = pathlib.Path(name)
+              if not p.exists():
+                  continue
+              h = p.read_text(encoding='utf-8')
+              h = re.sub(r'<script[^>]*src="/?pwa\.js[^"]*"[^>]*></script>\s*', '', h)
+              h = re.sub(r';?\s*order:\s*\d+;?', ';', h)
+              h = h.replace('style=";"', '').replace(';;', ';')
+              h = h.replace('With the client permission', 'With client permission')
+              if name == 'index.html' and '3- and 2-hour' not in h:
+                  h = re.sub(r'(Rates and packages[^<]*</h2>)', r'\1<p class="pricing-note">Weekly recurring support is available in 3- and 2-hour visits.</p>', h, count=1)
+              assert 'order:' not in h, name
+              assert 'pwa.js' not in h, name
+              assert h.count('script.js') == 1, (name, h.count('script.js'))
+              p.write_text(h, encoding='utf-8')
+              print(name, 'cleaned')
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/homepage-cleanup.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "Remove inline section order and extra PWA script tag from homepage"
+          git push
