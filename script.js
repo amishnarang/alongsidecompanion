@@ -25,3 +25,54 @@ if(form){
  };
  form.addEventListener('input',update);form.addEventListener('change',update);update();
 }
+// Shared polish for pricing, plan and area pages (explicit colours, no cache dependence)
+const polish=document.createElement('style');polish.textContent=`
+.btn-book{display:inline-flex;align-items:center;justify-content:center;background:#a94f38;color:#fff!important;padding:15px 28px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid #a94f38;cursor:pointer;box-shadow:0 8px 20px rgba(169,79,56,.28)}
+.btn-book:hover{background:#8f3f2b}.btn-secondary{display:inline-flex;background:#fff;color:#2f463a!important;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #2f463a}
+.pricing-grid,.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin:30px 0}
+.pricing-card,.plan-card{background:#fffdf8;border:1px solid #e4d9c8;border-radius:20px;padding:26px;box-shadow:0 10px 28px rgba(20,32,28,.08);display:flex;flex-direction:column;gap:8px}
+.pricing-card h3,.plan-card h3{margin:0;color:#2f463a}.pricing-card .amount{font-size:2rem;font-weight:800;color:#a94f38;margin:0}.pricing-card .btn-book,.plan-card .btn-book{margin-top:auto;text-align:center}
+.page-hero{background:linear-gradient(135deg,#fbf6ec,#dfe8d8);padding:64px 0 48px}.page-hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:.15em 0;color:#2f463a}
+.price-big{font-size:2.5rem;font-weight:800;color:#a94f38}.detail-box{background:#eef2e8;border-radius:20px;padding:30px;margin:32px 0;color:#14201c}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:26px 0}.step{background:#fff;border-radius:18px;padding:22px}.step b{font-size:1.5rem;color:#a94f38}
+.sticky-book{position:sticky;bottom:0;background:#fffdf8;border-top:2px solid #dfe8d8;padding:14px 0;z-index:20}.sticky-book .shell{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+details{background:#fff;border:1px solid #e4d9c8;border-radius:14px;padding:16px 20px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+.area-closing{background:#fbf6ec;border-top:2px solid #dfe8d8;padding:56px 0}.area-closing h2{color:#a94f38;font-family:Georgia,serif;font-size:clamp(1.9rem,4vw,2.7rem)}
+`;document.head.appendChild(polish);
+// Remove any remaining non-working Call Alongside buttons; point old #schedule links to booking
+const base=location.pathname.includes('/north-york')||location.pathname.includes('/scarborough')||location.pathname.includes('/downtown-toronto')||location.pathname.includes('/markham')||location.pathname.includes('/richmond-hill')||location.pathname.includes('/vaughan')?'../':'';
+document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Call Alongside')a.remove();if(a.getAttribute('href')==='#schedule'||a.getAttribute('href')==='/#schedule'||a.getAttribute('href')==='../#schedule')a.href=base+'booking.html'});
+// Pricing: heading is just Pricing, attractive cards, no HST/expiry wording upfront
+const pricing=document.querySelector('#pricing');
+if(pricing){pricing.innerHTML=`<div class="shell"><div class="section-heading"><div><p class="eyebrow">Plans and visits</p><h2>Pricing</h2></div><p>Choose a single visit or a monthly plan. Book online, or start with a free virtual consultation.</p></div><div class="pricing-grid">
+<article class="pricing-card"><h3>Quick Trial</h3><p class="amount">$39</p><p>2 hours to meet your companion and try Alongside.</p><a class="btn-book" href="booking.html?plan=trial">Book Quick Trial</a></article>
+<article class="pricing-card"><h3>Companion support</h3><p class="amount">$45/hour</p><p>2-hour minimum. Walks, errands, company and help at home.</p><a class="btn-book" href="booking.html">Book companion support</a></article>
+<article class="pricing-card"><h3>Medical appointment support</h3><p class="amount">$50/hour</p><p>2-hour minimum. Accompaniment to medical appointments.</p><a class="btn-book" href="booking.html">Book medical support</a></article>
+<article class="pricing-card"><h3>Appointment support</h3><p class="amount">$139</p><p>Up to 3 hours of support for an appointment or outing.</p><a class="btn-book" href="booking.html">Book appointment support</a></article>
+<article class="pricing-card"><h3>Essentials</h3><p class="amount">$649/month</p><p>8 visits a month. <a href="essentials.html">See plan details</a></p><a class="btn-book" href="booking.html?plan=essentials">Book Essentials</a></article>
+<article class="pricing-card"><h3>Plus</h3><p class="amount">$799/month</p><p>10 visits a month. <a href="plus.html">See plan details</a></p><a class="btn-book" href="booking.html?plan=plus">Book Plus</a></article>
+<article class="pricing-card"><h3>Complete</h3><p class="amount">$949/month</p><p>12 visits a month. <a href="complete.html">See plan details</a></p><a class="btn-book" href="booking.html?plan=complete">Book Complete</a></article>
+</div></div>`}
+// Area pages: remove top Services/Pricing/Trust/phone line, call button below pricing/request, list all locations, closing section before footer
+const AREAS=[['Downtown Toronto','downtown-toronto'],['North York','north-york'],['Scarborough','scarborough'],['Markham','markham'],['Richmond Hill','richmond-hill'],['Vaughan','vaughan']];
+if(base==='../'){
+ document.querySelectorAll('nav').forEach(n=>{if(/Services/.test(n.textContent)&&/Trust/.test(n.textContent))n.remove()});
+ const main=document.querySelector('main');
+ if(main){
+  const paras=[...main.querySelectorAll('p')];
+  const other=paras.find(p=>/^\s*Other areas:/.test(p.textContent));
+  if(other)other.innerHTML='<strong>Areas we serve:</strong> '+AREAS.map(a=>`<a href="../${a[1]}/">${a[0]}</a>`).join(' · ');
+  const call=[...main.querySelectorAll('a')].find(a=>/^Call \(647\)/.test(a.textContent.trim()));
+  const pricingP=paras.find(p=>/See pricing or request/.test(p.textContent));
+  if(call&&pricingP){const p=document.createElement('p');p.appendChild(call);pricingP.after(p)}
+  const closing=document.createElement('section');closing.className='area-closing';
+  closing.innerHTML=`<div class="shell"><h2>Alongside, more than getting there</h2><p>Getting to an appointment matters — but so does everything around it: a familiar face at the door, unhurried conversation on the way, help settling back in at home, and updates that keep family in the loop. Alongside companions bring patience, warmth and practical help to every visit, so support feels less like a service and more like someone in your corner.</p><p><a class="btn-book" href="../booking.html">Book a visit</a> <a class="btn-secondary" href="${BOOKING_URL}">Book a free consultation</a></p></div>`;
+  main.appendChild(closing);
+ }
+}
+// Human tone: no em dashes or double hyphens in visible copy. Use a period and a new sentence.
+const fixDashes=s=>s.replace(/\s*(?:—|--)\s*([a-z])/g,(m,c)=>'. '+c.toUpperCase()).replace(/\s*(?:—|--)\s*/g,'. ');
+document.title=fixDashes(document.title);
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
+textNodes.forEach(n=>{if(/—|--/.test(n.nodeValue))n.nodeValue=fixDashes(n.nodeValue)});
+document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label','title'].forEach(attr=>{const v=el.getAttribute(attr);if(v&&/—|--/.test(v))el.setAttribute(attr,fixDashes(v))})});
