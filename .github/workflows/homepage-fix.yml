@@ -14,46 +14,34 @@ jobs:
           import re, pathlib
           p = pathlib.Path('index.html')
           html = p.read_text(encoding='utf-8')
-          # --- extract top-level sections ---
           secs = list(re.finditer(r'<section\b[^>]*>.*?</section>', html, re.S))
-          assert secs, 'no sections'
-          assert len(secs) == html.count('<section'), (len(secs), html.count('<section'))
+          assert secs and len(secs) == html.count('<section')
           blocks = [m.group(0) for m in secs]
           for a, b in zip(secs, secs[1:]):
-              between = html[a.end():b.start()]
-              assert between.strip() == '', repr(between[:200])
+              assert html[a.end():b.start()].strip() == '', repr(html[a.end():b.start()][:200])
           def find(marker):
               hits = [b for b in blocks if marker in b]
               assert len(hits) == 1, (marker, len(hits))
               return hits[0]
-          def sec_id(block):
-              m = re.search(r'<section[^>]*\bid="([^"]+)"', block)
-              return m.group(1) if m else None
           consultation = find('talk about what would help')
           why = find('Why Alongside')
           process = find('Simple to arrange')
           areas = find('Areas served')
           senior = find('Senior companion support across Toronto')
-          about_blocks = [b for b in blocks if 'id="about"' in b or 'founders-section' in b or 'about-section' in b]
-          assert about_blocks, 'no about blocks'
-          print('about blocks:', len(about_blocks))
-          print('section ids:', [sec_id(b) for b in blocks])
+          about_blocks = [b for b in blocks if 'about' in b.split('>',1)[0] or 'founders' in b.split('>',1)[0]]
+          print('about blocks:', len(about_blocks), [b.split('>',1)[0] for b in about_blocks])
+          assert len(about_blocks) >= 1
           rest = [b for b in blocks if b not in about_blocks and b not in (consultation, process, senior)]
-          # Let's talk immediately after Why Alongside
           rest.insert(rest.index(why) + 1, consultation)
-          # Simple to arrange after Areas served, then Senior companion Toronto & GTA
           rest.insert(rest.index(areas) + 1, process)
           rest.insert(rest.index(process) + 1, senior)
           rest = [re.sub(r'\sstyle="order:\s*\d+;?"', '', b) for b in rest]
           about_blocks = [re.sub(r'\sstyle="order:\s*\d+;?"', '', b) for b in about_blocks]
-          # founders (About us heading) first on the About page
           about_blocks.sort(key=lambda b: 0 if 'About us' in b else 1)
           html = html[:secs[0].start()] + '\n\n'.join(rest) + html[secs[-1].end():]
-          # --- bake pricing corrections ---
           html = html.replace('Clear pricing, before you commit.', 'Rates and packages')
           html = html.replace('Clear pricing', 'Rates and packages')
           html = re.sub(r'[^<>]*\bexpire[sd]?\b[^<>]*\.', 'Unused monthly hours can be carried forward within the billing period.', html, flags=re.I)
-          # dedupe client-permission wording: keep a single mention
           if html.lower().count('client permission') > 1:
               html = html.replace(', with client permission,', ',', 1)
           sent = 'Family updates are shared only with client permission.'
@@ -61,19 +49,8 @@ jobs:
               html = html.replace(' ' + sent, '', 1) if (' ' + sent) in html else html.replace(sent, '', 1)
           if '3- and 2-hour' not in html:
               html = html.replace('Rates and packages</h2>', 'Rates and packages</h2><p class="pricing-note">Weekly recurring support is available in 3- and 2-hour visits.</p>', 1)
-          # --- header nav + footer About us link (raw HTML, not runtime) ---
           html = html.replace('href="#about"', 'href="about.html"').replace('href="/#about"', 'href="about.html"')
-          def nav_link(marker, label):
-              sid = sec_id(find(marker))
-              return f'<a href="#{sid}">{label}</a>' if sid else ''
-          nav_links = ''.join([
-              nav_link('Ways we can help', 'Services') or nav_link('support', 'Services'),
-              nav_link('Membership', 'Memberships'),
-              nav_link('Rates and packages', 'Pricing') if 'Rates and packages' in ''.join(blocks) else nav_link('Clear pricing', 'Pricing'),
-              nav_link('Areas served', 'Areas'),
-              '<a href="about.html">About us</a>',
-              nav_link('Contact', 'Contact'),
-          ])
+          nav_links = '<a href="#support">Services</a><a href="#memberships">Memberships</a><a href="#pricing">Pricing</a><a href="#areas">Areas</a><a href="about.html">About us</a><a href="#contact">Contact</a>'
           m = re.search(r'(<nav[^>]*id="main-nav"[^>]*>)(.*?)(</nav>)', html, re.S)
           assert m, 'main-nav not found'
           if 'about.html' not in m.group(2):
@@ -84,51 +61,40 @@ jobs:
           if 'about.html' not in fm.group(0):
               foot = fm.group(0).replace('</footer>', '<p class="footer-about"><a href="about.html">About us</a></p></footer>', 1)
               html = html[:fm.start()] + foot + html[fm.end():]
-          # --- exactly one executable script tag on the homepage ---
           html = re.sub(r'<script[^>]*src="(?:script|pwa)\.js[^"]*"[^>]*></script>\s*', '', html)
           html = re.sub(r'<script>(?:(?!</script>).)*serviceWorker(?:(?!</script>).)*</script>\s*', '', html, flags=re.S)
           html = html.replace('</body>', '<script src="script.js?v=20261222-homepage" defer></script>\n</body>', 1)
-          assert html.count('script.js') == 1, html.count('script.js')
+          assert html.count('script.js') == 1
           assert 'Clear pricing' not in html
           assert 'expire' not in html.lower(), [l for l in html.splitlines() if 'expire' in l.lower()]
-          assert html.lower().count('client permission') <= 1, html.lower().count('client permission')
-          assert 'About us' in html and 'about.html' in html
-          # order checks on raw HTML
+          assert html.lower().count('client permission') <= 1
           order = [html.index(x) for x in ['Why Alongside', 'talk about what would help', 'Areas served', 'Simple to arrange', 'Senior companion support across Toronto']]
           assert order == sorted(order), order
           p.write_text(html, encoding='utf-8')
-          # --- separate About page reusing head/header/footer ---
           head = html[:html.index('</head>') + len('</head>')]
           head = re.sub(r'<title>.*?</title>', '<title>About us | Alongside Companion Support in Toronto &amp; the GTA</title>', head, flags=re.S)
           head = head.replace('https://alongsidecompanion.com/"', 'https://alongsidecompanion.com/about.html"')
-          header = re.search(r'<header\b.*?</header>', html, re.S).group(0)
-          footer = re.search(r'<footer\b.*?</footer>', html, re.S).group(0)
-          header = header.replace('href="#', 'href="index.html#')
-          footer = footer.replace('href="#', 'href="index.html#')
+          header = re.search(r'<header\b.*?</header>', html, re.S).group(0).replace('href="#', 'href="index.html#')
+          footer = re.search(r'<footer\b.*?</footer>', html, re.S).group(0).replace('href="#', 'href="index.html#')
           about = head + '\n<body>\n' + header + '\n<main>\n' + '\n\n'.join(about_blocks) + '\n</main>\n' + footer + '\n<script src="script.js?v=20261222-homepage" defer></script>\n</body>\n</html>\n'
           pathlib.Path('about.html').write_text(about, encoding='utf-8')
-          # --- fold PWA + service-worker registration into script.js for / and /about.html ---
           sp = pathlib.Path('script.js')
           js = sp.read_text(encoding='utf-8')
           if 'alongside-homepage-pwa' not in js:
               pwa = pathlib.Path('pwa.js').read_text(encoding='utf-8') if pathlib.Path('pwa.js').exists() else ''
               js += "\n// alongside-homepage-pwa: one script tag on homepage/about\nif (['/', '/index.html', '/about.html'].includes(location.pathname)) {\n  if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js').catch(() => {})); }\n" + pwa + "\n}\n"
               sp.write_text(js, encoding='utf-8')
-          # --- service worker cache bump + about page in shell ---
           swp = pathlib.Path('service-worker.js')
           if swp.exists():
-              sw = swp.read_text(encoding='utf-8')
-              sw = re.sub(r'alongside-v\d+', 'alongside-v5', sw)
+              sw = re.sub(r'alongside-v\d+', 'alongside-v5', swp.read_text(encoding='utf-8'))
               if '/about.html' not in sw:
                   sw = sw.replace("'/index.html',", "'/index.html', '/about.html',", 1)
               swp.write_text(sw, encoding='utf-8')
-          # --- sitemap ---
           smp = pathlib.Path('sitemap.xml')
           if smp.exists():
               sm = smp.read_text(encoding='utf-8')
               if 'about.html' not in sm and '</urlset>' in sm:
-                  sm = sm.replace('</urlset>', '  <url><loc>https://alongsidecompanion.com/about.html</loc></url>\n</urlset>', 1)
-                  smp.write_text(sm, encoding='utf-8')
+                  smp.write_text(sm.replace('</urlset>', '  <url><loc>https://alongsidecompanion.com/about.html</loc></url>\n</urlset>', 1), encoding='utf-8')
           print('homepage sections reordered; about.html created')
           PY
       - name: Commit and publish
