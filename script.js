@@ -204,3 +204,68 @@ document.querySelectorAll('.btn-book').forEach(a=>{if(/Quick Trial|Book companio
 document.getElementById('trust-safety')?.remove();document.querySelectorAll('a[href*="#trust-safety"]').forEach(a=>a.remove());const areasServed=document.getElementById('areas'),simpleArrange=document.querySelector('.process-section');if(areasServed&&simpleArrange&&(areasServed.compareDocumentPosition(simpleArrange)&Node.DOCUMENT_POSITION_PRECEDING))areasServed.after(simpleArrange);
 document.querySelectorAll('.btn-book').forEach(a=>{if(/Quick Trial|Book companion|Book medical/.test(a.textContent)){a.href=BOOKING_URL;a.removeAttribute('target');}});
 
+
+// Client forms: AJAX submit (no redirect), exact thank-you popup.
+// Web3Forms delivers every named field to info@alongsidecompanion.com
+// (access-key recipient); replyto is set to the client's email below.
+(function(){
+  function showPopup(message){
+    var old=document.getElementById('alongside-form-popup');
+    if(old)old.remove();
+    var overlay=document.createElement('div');
+    overlay.id='alongside-form-popup';
+    overlay.setAttribute('role','dialog');
+    overlay.setAttribute('aria-modal','true');
+    overlay.setAttribute('aria-label',message);
+    overlay.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(20,40,50,.55);padding:20px';
+    var box=document.createElement('div');
+    box.style.cssText='background:#fff;color:#17323f;max-width:440px;width:100%;border-radius:16px;padding:32px 28px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25);font-family:inherit';
+    var text=document.createElement('p');
+    text.textContent=message;
+    text.style.cssText='font-size:1.15rem;line-height:1.5;margin:0 0 22px';
+    var close=document.createElement('button');
+    close.type='button';
+    close.textContent='Close';
+    close.style.cssText='background:#17323f;color:#fff;border:0;border-radius:999px;padding:12px 34px;font-size:1rem;cursor:pointer';
+    function dismiss(){overlay.remove();document.removeEventListener('keydown',onKey);}
+    function onKey(e){if(e.key==='Escape')dismiss();}
+    close.addEventListener('click',dismiss);
+    overlay.addEventListener('click',function(e){if(e.target===overlay)dismiss();});
+    document.addEventListener('keydown',onKey);
+    box.appendChild(text);
+    box.appendChild(close);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    close.focus();
+  }
+  document.querySelectorAll('form[action="https://api.web3forms.com/submit"]').forEach(function(form){
+    form.addEventListener('submit',function(event){
+      event.preventDefault();
+      var button=form.querySelector('button[type="submit"],input[type="submit"]');
+      var original=button?(button.tagName==='INPUT'?button.value:button.textContent):'';
+      if(button){button.disabled=true;if(button.tagName==='INPUT'){button.value='Sending...';}else{button.textContent='Sending...';}}
+      var data=new FormData(form);
+      data.delete('redirect');
+      var emailField=form.querySelector('[name="email"]');
+      if(emailField&&emailField.value)data.set('replyto',emailField.value.trim());
+      data.set('from_name','Alongside website');
+      data.set('Form page',window.location.href);
+      fetch('https://api.web3forms.com/submit',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+        .then(function(response){return response.json().catch(function(){return{};}).then(function(result){return{ok:response.ok,result:result};});})
+        .then(function(outcome){
+          if(outcome.ok&&outcome.result.success){
+            form.reset();
+            showPopup('Thank you for choosing Alongside. Your request has been submitted.');
+          }else{
+            showPopup('Sorry, your request could not be sent. Please email info@alongsidecompanion.com or call (437) 553-5513.');
+          }
+        })
+        .catch(function(){
+          showPopup('Sorry, your request could not be sent. Please email info@alongsidecompanion.com or call (437) 553-5513.');
+        })
+        .finally(function(){
+          if(button){button.disabled=false;if(button.tagName==='INPUT'){button.value=original;}else{button.textContent=original;}}
+        });
+    });
+  });
+})();
