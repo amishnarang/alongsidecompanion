@@ -146,3 +146,15 @@ window.addEventListener('offline', setOnline);
 setOnline();
 if (location.hash === '#chat') setTimeout(openChat, 600);
 })();
+/* Keep install banner clear of the chat button, exact website theme. */
+(function () {
+var s = document.createElement('style');
+s.textContent = '#acw-install{bottom:152px;background:#fffdf8;border-color:#142c3e}' +
+'#acw-install strong{color:#142c3e}' +
+'#acw-install-yes{background:#a94f38;color:#fffdf8}' +
+'#acw-install-no{background:#dce5d5;color:#142c3e;border-color:#3c5a4d}' +
+'#acw-pwa-nav{background:#142c3e}' +
+'#acw-pwa-nav button{color:#dce5d5}' +
+'#acw-pwa-nav button:hover{background:#a94f38;color:#fffdf8}';
+document.head.appendChild(s);
+})();
