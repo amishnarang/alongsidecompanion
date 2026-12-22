@@ -14,3 +14,9 @@
 .consultation-section{background:var(--paper)}.consultation-card{padding:52px 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center;background:var(--sage);border-left:7px solid var(--terra);border-radius:10px}.consultation-card h2{margin:0;color:var(--terra);font-size:clamp(38px,4.2vw,46px)}.consultation-card p:last-child{margin-bottom:0}.consultation-actions{display:grid;gap:15px}.consultation-actions .button{width:100%;text-align:center}
 @media(max-width:900px){.consultation-card{grid-template-columns:1fr;gap:30px}}
 @media(max-width:620px){.consultation-card{padding:34px 24px}}
+/* Footer: cream background, terracotta headings, ink text (matching the app) */
+.site-footer{background:var(--cream);color:#20211f;border-top:1px solid rgba(169,79,56,.28)}
+.site-footer .footer-label,.site-footer h2,.site-footer h3,.site-footer h4{color:var(--terra)}
+.site-footer a,.site-footer p,.site-footer li,.site-footer span,.site-footer .footer-bottom,.site-footer .footer-brand p{color:#20211f}
+.site-footer a:hover,.site-footer a:focus-visible{color:var(--terra)}
+.site-footer .footer-bottom{border-top-color:rgba(32,33,31,.18)}
