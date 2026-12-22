@@ -3,7 +3,9 @@ Calendly: https://calendly.com/alongsidecompanion-info/alongside-support
 Web3Forms: https://api.web3forms.com/submit -> info@alongsidecompanion.com
 Rules: 24/7 requests; daytime 9 a.m.-9 p.m. Eastern needs 4 hours notice;
 night 9 p.m.-9 a.m. Eastern needs 24 hours notice. No auto-confirmation:
-Alongside manually reviews and contacts the requester to confirm. */
+Alongside manually reviews and contacts the requester to confirm.
+Response promise: booking within 24 hours -> team reaches out within
+4 hours; booking after 24 hours -> team reaches out within 24 hours. */
 (function () {
 if (document.getElementById('acw-root')) return;
 var CALENDLY = 'https://calendly.com/alongsidecompanion-info/alongside-support';
@@ -11,6 +13,7 @@ var ENDPOINT = 'https://api.web3forms.com/submit';
 var ACCESS_KEY = '09566525-f05a-4972-befe-824cb316bdd7';
 var PHONE = '(647) 806-3180';
 var EMAIL = 'info@alongsidecompanion.com';
+var PROMISE = "If your booking is within 24 hours, our team will reach out within 4 hours. If your booking is after 24 hours, our team will reach out within 24 hours.";
 var css = [
 '#acw-root{position:fixed;right:18px;bottom:18px;z-index:9999;font-family:"Atkinson Hyperlegible",Arial,sans-serif;color:#24333a}',
 '#acw-open{background:#a94f38;color:#fffdf8;border:2px solid #142c3e;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(20,44,62,.35)}',
@@ -88,8 +91,8 @@ setChips(['Pricing', 'Services', 'Book / enquire', '24/7 & notice', 'White-glove
 var REPLIES = {
 pricing: "Here is our current pricing (plus HST where noted):\n- First-visit trial: $79 + HST for up to 2 hours\n- Companion & errands by car: $45/hour\n- Medical appointment support: $50/hour\n- Appointment package: $139 + HST for up to 3 hours\n- Monthly memberships: $649, $799, or $949\nFinal pricing depends on time, distance, and support needs, and is confirmed personally before anything is booked. Want me to start a booking enquiry?",
 services: "We can help with:\n- Companionship and social visits\n- Errands, groceries, and shopping\n- Medical and other appointments\n- Pickups, drop-offs, and accompanied outings by car\n- Everyday support at home and in the community\nTell me what you need, or tap Book / enquire and I will gather the details.",
-contact: "You can reach Alongside at " + PHONE + " or " + EMAIL + ". We serve Toronto & the GTA. You can also book a time on Calendly using the button above, or send an enquiry here and we will contact you personally.",
-hours: "Requests are welcome 24/7.\n- Daytime (starting 9:00 a.m.-9:00 p.m. Eastern): please give at least 4 hours notice.\n- Night (starting 9:00 p.m.-9:00 a.m. Eastern): please give at least 24 hours advance notice. Night requests with less than 24 hours notice may be rescheduled or declined.\nEvery request is reviewed manually - nothing is auto-confirmed.",
+contact: "You can reach Alongside at " + PHONE + " or " + EMAIL + ". We serve Toronto & the GTA. You can also book a time on Calendly using the button above, or send an enquiry here. " + PROMISE,
+hours: "Requests are welcome 24/7.\n- Daytime (starting 9:00 a.m.-9:00 p.m. Eastern): please give at least 4 hours notice.\n- Night (starting 9:00 p.m.-9:00 a.m. Eastern): please give at least 24 hours advance notice. Night requests with less than 24 hours notice may be rescheduled or declined.\n" + PROMISE + "\nEvery request is reviewed manually - nothing is auto-confirmed.",
 glove: "White-glove means one trusted companion who knows the plan, arrives prepared, helps door-to-door, communicates clearly with family, and follows up after. No rushed handoffs, no call-centre runaround - just calm, personal support.",
 area: "We support seniors and families across Toronto & the GTA. Share the pickup area in a booking enquiry and we will confirm availability and any travel details personally.",
 pickup: "Yes - accompanied pickups and outings by car are a core part of Alongside. In the enquiry, tell us the pickup need and starting area, and we will confirm the plan personally before booking.",
@@ -99,7 +102,7 @@ function replyFor(q) {
 q = q.toLowerCase();
 if (/price|pricing|cost|rate|fee|charge|trial|membership|package/.test(q)) return REPLIES.pricing;
 if (/white|glove|trusted|quality/.test(q)) return REPLIES.glove;
-if (/24|hour|night|notice|urgent|when|available|availability/.test(q)) return REPLIES.hours;
+if (/respond|response|reach out|how soon|how long|24|hour|night|notice|urgent|when|available|availability/.test(q)) return REPLIES.hours;
 if (/contact|phone|email|call|reach|number/.test(q)) return REPLIES.contact;
 if (/pickup|drive|car|transport|ride|drop/.test(q)) return REPLIES.pickup;
 if (/where|area|toronto|gta|location|serve/.test(q)) return REPLIES.area;
@@ -124,15 +127,26 @@ addMsg(STEPS[0].prompt, 'bot');
 setChips(['Cancel enquiry']);
 input.focus();
 }
-function noticeWarning(text) {
+function parseWhen(text) {
 var m = text.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
 var t = text.match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/i);
-if (!m || !t) return '';
+if (!m || !t) return null;
 var hour = parseInt(t[1], 10) % 12;
 if (/p/i.test(t[3])) hour += 12;
-var when = new Date(+m[1], +m[2] - 1, +m[3], hour, +(t[2] || 0));
-var hours = (when - new Date()) / 3600000;
-var night = hour >= 21 || hour < 9;
+return { date: new Date(+m[1], +m[2] - 1, +m[3], hour, +(t[2] || 0)), hour: hour };
+}
+function responsePromise(text) {
+var parsed = parseWhen(text || '');
+if (!parsed) return PROMISE;
+var hours = (parsed.date - new Date()) / 3600000;
+if (hours <= 24) return "Because your booking is within 24 hours, our team will reach out within 4 hours.";
+return "Because your booking is after 24 hours, our team will reach out within 24 hours.";
+}
+function noticeWarning(text) {
+var parsed = parseWhen(text);
+if (!parsed) return '';
+var hours = (parsed.date - new Date()) / 3600000;
+var night = parsed.hour >= 21 || parsed.hour < 9;
 if (night && hours < 24) return "Heads-up: that is a night request (9 p.m.-9 a.m.) with less than 24 hours notice, so Alongside may need to reschedule or decline it. You can still send the enquiry and we will contact you.";
 if (!night && hours < 4) return "Heads-up: that is less than the 4 hours notice we ask for daytime requests, so Alongside may need to reschedule it. You can still send the enquiry and we will contact you.";
 return '';
@@ -140,7 +154,7 @@ return '';
 function finishFlow() {
 flow = null;
 var summary = "Name: " + enquiry.name + "\nPhone: " + enquiry.phone + "\nEmail: " + enquiry.email + "\nService: " + enquiry.service + "\nPreferred date/time (Eastern): " + enquiry.datetime + "\nPickup need: " + enquiry.pickup + "\nDetails: " + enquiry.details;
-addMsg("Here is your enquiry:\n" + summary + "\n\nThis is not a confirmed booking. Alongside will review it personally (manual approval) and contact you to confirm details, pricing, and availability. We aim to respond within one business day; for anything urgent, call " + PHONE + ".", 'bot');
+addMsg("Here is your enquiry:\n" + summary + "\n\nThis is not a confirmed booking. Alongside will review it personally (manual approval) and contact you to confirm details, pricing, and availability. " + responsePromise(enquiry.datetime) + " For anything urgent, call " + PHONE + ".", 'bot');
 setChips(['Send enquiry', 'Start again', 'Pricing', 'Contact']);
 enquiry.summary = summary;
 }
@@ -164,7 +178,7 @@ fetch(ENDPOINT, { method: 'POST', body: data })
 .then(function (r) { return r.json(); })
 .then(function (result) {
 if (!result.success) throw new Error(result.message || 'Send failed');
-addMsg("Thank you, " + enquiry.name + ". Your enquiry was sent to " + EMAIL + ". This is not auto-confirmed: Alongside will review it personally and contact you to confirm. We aim to respond within one business day; for anything urgent, call " + PHONE + ". You can also pick a time on Calendly with the button above.", 'bot');
+addMsg("Thank you, " + enquiry.name + ". Your enquiry was sent to " + EMAIL + ". This is not auto-confirmed: Alongside will review it personally and contact you to confirm. " + responsePromise(enquiry.datetime) + " For anything urgent, call " + PHONE + ". You can also pick a time on Calendly with the button above.", 'bot');
 mainChips();
 })
 .catch(function () {
@@ -201,7 +215,7 @@ openBtn.setAttribute('aria-expanded', String(open));
 openBtn.textContent = open ? 'Close chat' : 'Chat with Alongside';
 if (open && !started) {
 started = true;
-addMsg("Hello, I am the Alongside chat agent. I can answer pricing and service questions, explain our 24/7 notice rules, and start a booking enquiry. Nothing is auto-confirmed - Alongside reviews every request personally and contacts you to confirm.", 'bot');
+addMsg("Hello, I am the Alongside chat agent. I can answer pricing and service questions, explain our 24/7 notice rules, and start a booking enquiry. Nothing is auto-confirmed - Alongside reviews every request personally and contacts you to confirm. " + PROMISE, 'bot');
 mainChips();
 }
 if (open) input.focus();
