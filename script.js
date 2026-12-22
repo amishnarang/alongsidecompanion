@@ -1,4 +1,4 @@
-if(!document.getElementById('acw-root')){const acwScript=document.createElement('script');acwScript.src='/chat-widget.js?v=7';document.body.appendChild(acwScript);}
+if(!document.getElementById('acw-root')){const acwScript=document.createElement('script');acwScript.src='/chat-widget.js?v=9';document.body.appendChild(acwScript);}
 const BOOKING_URL="https://calendly.com/alongsidecompanion-info/alongside-support";
 const menuButton=document.querySelector('.menu-button'),mainNav=document.querySelector('.main-nav');
 if(menuButton&&mainNav){menuButton.addEventListener('click',()=>{const o=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!o));mainNav.classList.toggle('open',!o)});mainNav.addEventListener('click',e=>{if(e.target.matches('a')){mainNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}})}
@@ -89,7 +89,7 @@ document.querySelectorAll('a,button').forEach(el=>{if(/Email consultation/.test(
 
 // alongside-homepage-pwa: one script tag on homepage/about
 if (['/', '/index.html', '/about.html'].includes(location.pathname)) {
-  if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js?v=7').catch(() => {})); }
+  if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js?v=9').catch(() => {})); }
 /*Alongsideappnavigationandoffline.*/
 (function () {
 if (window.__alongsidePwa) return;
@@ -113,14 +113,14 @@ document.head.appendChild(meta);
 if (!document.querySelector('link[rel="apple-touch-icon"]')) {
 var icon = document.createElement('link');
 icon.rel = 'apple-touch-icon';
-icon.href = '/images/alongside-logo-final.jpg?v=7';
+icon.href = '/images/alongside-logo-final.jpg?v=9';
 document.head.appendChild(icon);
 }
 }
 ensureHead();
 if ('serviceWorker' in navigator) {
 window.addEventListener('load', function () {
-navigator.serviceWorker.register('/service-worker.js?v=7').catch(function () {});
+navigator.serviceWorker.register('/service-worker.js?v=9').catch(function () {});
 });
 }
 var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -182,11 +182,11 @@ if (location.hash === '#chat') setTimeout(openChat, 600);
 (function () {
 var s = document.createElement('style');
 if ('serviceWorker' in navigator) {
-navigator.serviceWorker.register('/service-worker.js?v=7').catch(function () {});
+navigator.serviceWorker.register('/service-worker.js?v=9').catch(function () {});
 }
 (function () {
 var apple = document.querySelector('link[rel="apple-touch-icon"]');
-if (apple) apple.href = '/images/apple-touch-icon.png?v=7';
+if (apple) apple.href = '/images/apple-touch-icon.png?v=9';
 })();
 })();
 /* Install dialogue removed until launch: suppress the browser install prompt. */
