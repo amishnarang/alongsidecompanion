@@ -82,3 +82,9 @@ const alongsideChatWidget = document.createElement("script");
 alongsideChatWidget.src = "chat-widget.js";
 alongsideChatWidget.defer = true;
 document.body.appendChild(alongsideChatWidget);
+
+// Alongside PWA: install prompt, app navigation, service worker.
+const alongsidePwa = document.createElement("script");
+alongsidePwa.src = "pwa.js";
+alongsidePwa.defer = true;
+document.body.appendChild(alongsidePwa);
