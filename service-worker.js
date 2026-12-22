@@ -1,5 +1,5 @@
 /* Alongside Companion PWA service worker - offline basics, free. */
-var CACHE = 'alongside-pwa-v2';
+var CACHE = 'alongside-pwa-v3HE = 'alongside-pwa-v2';
 var APP_SHELL = [
   '/',
   '/index.html',
