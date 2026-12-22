@@ -201,3 +201,4 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 
 }
 document.querySelectorAll('.btn-book').forEach(a=>{if(/Quick Trial|Book companion support|Book medical appointment support/.test(a.textContent)){a.href=BOOKING_URL;a.removeAttribute('target');}});
+document.getElementById('trust-safety')?.remove();document.querySelectorAll('a[href*="#trust-safety"]').forEach(a=>a.remove());const areasServed=document.getElementById('areas'),simpleArrange=document.querySelector('.process-section');if(areasServed&&simpleArrange&&(areasServed.compareDocumentPosition(simpleArrange)&Node.DOCUMENT_POSITION_PRECEDING))areasServed.after(simpleArrange);
