@@ -158,3 +158,11 @@ s.textContent = '#acw-install{bottom:152px;background:#fffdf8;border-color:#142c
 '#acw-pwa-nav button:hover{background:#a94f38;color:#fffdf8}';
 document.head.appendChild(s);
 })();
+/* Register immediately so installability checks detect the SW. */
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('/service-worker.js').catch(function () {});
+}
+(function () {
+var apple = document.querySelector('link[rel="apple-touch-icon"]');
+if (apple) apple.href = '/images/apple-touch-icon.png';
+})();
