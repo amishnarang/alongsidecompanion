@@ -75,3 +75,10 @@ if (window.location.hash === "#thanks") {
     });
   });
 })();
+
+// Prepared chat + booking widget (free Calendly + Web3Forms).
+// Branch only: do not merge/publish until Amish gives final approval in chat.
+const alongsideChatWidget = document.createElement("script");
+alongsideChatWidget.src = "chat-widget.js";
+alongsideChatWidget.defer = true;
+document.body.appendChild(alongsideChatWidget);
