@@ -1,4 +1,4 @@
-// Alongside site script. Calendly always opens in the same tab.
+if(!document.getElementById('acw-root')){const acwScript=document.createElement('script');acwScript.src='/chat-widget.js?v=7';document.body.appendChild(acwScript);}
 const BOOKING_URL="https://calendly.com/alongsidecompanion-info/alongside-support";
 const menuButton=document.querySelector('.menu-button'),mainNav=document.querySelector('.main-nav');
 if(menuButton&&mainNav){menuButton.addEventListener('click',()=>{const o=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!o));mainNav.classList.toggle('open',!o)});mainNav.addEventListener('click',e=>{if(e.target.matches('a')){mainNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}})}
