@@ -1,0 +1,25 @@
+{
+  "name": "Alongside Companion",
+  "short_name": "Alongside",
+  "description": "Trusted companion support for seniors in Toronto & the GTA. Chat, book, and contact Alongside 24/7.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f2e8",
+  "theme_color": "#142c3e",
+  "lang": "en-CA",
+  "categories": ["health", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "/images/alongside-logo-final.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/images/alongside-logo-final.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/images/alongside-logo-final.jpg", "sizes": "1254x1254", "type": "image/jpeg", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Chat with Alongside", "short_name": "Chat", "url": "/?source=pwa#chat" },
+    { "name": "Book support", "short_name": "Book", "url": "/?source=pwa#book" },
+    { "name": "Pricing", "short_name": "Pricing", "url": "/?source=pwa#pricing" },
+    { "name": "Contact", "short_name": "Contact", "url": "/?source=pwa#contact" }
+  ]
+}
