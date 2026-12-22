@@ -1,9 +1,17 @@
 /* Alongside Companion website chat + booking widget (prepared, not live).
 Free services only:
 - Calendly: https://calendly.com/alongsidecompanion-info/alongside-support
-  Alongside Support Request, 1 hr 30 min, in-person, 4-hour minimum notice.
-  No manual-approval toggle was available, so copy says a request is not
-  confirmed until Alongside contacts the requester.
+  Alongside Support Request, 1 hr 30 min, in-person, availability
+  00:00-23:45 daily Eastern (start times 12:00 a.m.-10:00 p.m.).
+  Free Calendly has one minimum-notice field per event and only one
+  active event type, so it cannot enforce different notice by time:
+  minimum notice is 4 hours, and copy states daytime (9 a.m.-9 p.m.)
+  requires 4 hours while night (9 p.m.-9 a.m.) requires 24 hours and
+  night requests under 24 hours will be rescheduled or declined.
+  A prepared night clone (24-hour notice) exists in Calendly but is
+  OFF because turning it on requires a paid upgrade.
+  No manual-approval toggle was available, so copy also says a request
+  is not confirmed until Alongside contacts the requester.
 - Web3Forms free endpoint: https://api.web3forms.com/submit
   Alongside Companion Website Chat -> info@alongsidecompanion.com
 Do not merge/publish until Amish gives final approval in chat. */
@@ -30,26 +38,26 @@ var root = document.createElement('div');
 root.id = 'alongside-chat-widget';
 root.innerHTML =
 '<section id="alongside-chat-panel" aria-label="Chat and booking">' +
-'<h2>Chat or book support</h2>' +
-'<p>Book an in-person support request (1 hour 30 minutes). Please allow at least 4 hours notice. Your request is not confirmed until we contact you to review the details.</p>' +
-'<a class="alongside-chat-book" href="' + CALENDLY_URL + '" target="_blank" rel="noopener">Book a time</a>' +
-'<p>Prefer to message first? Send this form and we will reply by email or phone.</p>' +
+'<h2>Chat or book support</h2>' +
+'<p>Support requests are available 24/7 (1 hour 30 minutes, in-person). Daytime requests starting 9:00 a.m.-9:00 p.m. Eastern require at least 4 hours notice. Night requests starting 9:00 p.m.-9:00 a.m. Eastern require at least 24 hours advance notice; night requests made with less than 24 hours notice will be rescheduled or declined. Your request is not confirmed until we contact you to review the details.</p>' +
+'<a class="alongside-chat-book" href="' + CALENDLY_URL + '" target="_blank" rel="noopener">Book a time</a>' +
+'<p>Prefer to message first? Send this form and we will reply by email or phone.</p>' +
 '<form id="alongside-chat-form">' +
-'<label for="alongside-chat-name">Your name</label><input id="alongside-chat-name" name="name" autocomplete="name" required>' +
+'<label for="alongside-chat-name">Your name</label><input id="alongside-chat-name" name="name" autocomplete="name" required>' +
 '<label for="alongside-chat-email">Email</label><input id="alongside-chat-email" name="email" type="email" autocomplete="email" required>' +
-'<label for="alongside-chat-phone">Phone (optional)</label><input id="alongside-chat-phone" name="phone" type="tel" autocomplete="tel">' +
-'<label for="alongside-chat-message">How can we help?</label><textarea id="alongside-chat-message" name="message" rows="4" required></textarea>' +
+'<label for="alongside-chat-phone">Phone (optional)</label><input id="alongside-chat-phone" name="phone" type="tel" autocomplete="tel">' +
+'<label for="alongside-chat-message">How can we help?</label><textarea id="alongside-chat-message" name="message" rows="4" required></textarea>' +
 '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">' +
-'<button class="alongside-chat-send" type="submit">Send message</button>' +
+'<button class="alongside-chat-send" type="submit">Send message</button>' +
 '<p id="alongside-chat-status" role="status" aria-live="polite"></p></form></section>' +
-'<button id="alongside-chat-button" type="button" aria-expanded="false">Chat / Book</button>';
+'<button id="alongside-chat-button" type="button" aria-expanded="false">Chat / Book</button>';
 document.body.appendChild(root);
 var panel = document.getElementById('alongside-chat-panel');
 var button = document.getElementById('alongside-chat-button');
 button.addEventListener('click', function () {
 var open = panel.classList.toggle('open');
 button.setAttribute('aria-expanded', String(open));
-button.textContent = open ? 'Close' : 'Chat / Book';
+button.textContent = open ? 'Close' : 'Chat / Book';
 });
 document.getElementById('alongside-chat-form').addEventListener('submit', function (event) {
 event.preventDefault();
@@ -66,10 +74,10 @@ fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: data })
 .then(function (result) {
 if (!result.success) throw new Error(result.message || 'Send failed');
 form.reset();
-status.textContent = 'Thank you. Your message was sent. We will contact you to confirm next steps.';
+status.textContent = 'Thank you. Your message was sent. We will contact you to confirm next steps.';
 })
 .catch(function () {
-status.textContent = 'Sorry, that did not send. Please email info@alongsidecompanion.com or call 416-800-2032.';
+status.textContent = 'Sorry, that did not send. Please email info@alongsidecompanion.com or call 416-800-2032.';
 });
 });
 })();
