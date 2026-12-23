@@ -269,3 +269,5 @@ document.querySelectorAll('.btn-book').forEach(a=>{if(/Quick Trial|Book companio
     });
   });
 })();
+// Calendly booking links open in a new tab sitewide.
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('a[href*="calendly.com"],#booking-button').forEach(a=>{a.href=BOOKING_URL;a.target='_blank';a.rel='noopener noreferrer';});});
